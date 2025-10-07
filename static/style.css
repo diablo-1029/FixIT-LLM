@@ -59,6 +59,16 @@ body {
   border: 1px solid #e5e5e5;
 }
 
+/* Chat images inside bubbles */
+.chat-image {
+  max-width: 100%;
+  max-height: 250px;
+  border-radius: 10px;
+  object-fit: contain;
+  display: block;
+  margin-top: 6px;
+}
+
 /* Input area (sticky bottom) */
 #input-area {
   display: flex;
@@ -133,4 +143,35 @@ button:hover {
     font-size: 14px;
     padding: 10px 14px;
   }
+}
+
+/* ----------------------- */
+/* Image Preview Styling   */
+/* ----------------------- */
+#image-preview {
+  display: none;
+  text-align: center;
+  margin: 10px;
+}
+
+#image-preview img {
+  max-width: 200px;
+  max-height: 200px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  object-fit: contain;
+}
+
+#image-preview button {
+  margin-top: 5px;
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+#image-preview button:hover {
+  background: #cc0000;
 }

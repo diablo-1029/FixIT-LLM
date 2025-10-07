@@ -2,27 +2,86 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>FixIt Felix</title>
   <link rel="stylesheet" href="/static/style.css">
+  <style>
+    input, button {
+      font-size: 16px;
+    }
+
+    #image-preview {
+      display: none; /* hidden until image is selected */
+      padding: 10px;
+      text-align: center;
+      border-top: 1px solid #e5e5e5;
+      background: #fafafa;
+    }
+
+    #image-preview img {
+      max-width: 120px;
+      max-height: 120px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    #image-preview button {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    #image-preview button:hover {
+      background: #b52a37;
+    }
+  </style>
 </head>
 <body>
   <div id="chat-container">
     <div id="chat-box"></div>
 
+    <!-- Image Preview -->
+    <div id="image-preview">
+      <img id="preview-img" src="" alt="Image Preview">
+      <br>
+      <button type="button" onclick="removePreview()">Remove</button>
+    </div>
+
+    <!-- Input Area -->
     <div id="input-area">
       <input type="text" id="user-input" placeholder="Send a message...">
       
-      <!-- Hidden image input -->
-      <input type="file" id="image-input" accept="image/*" hidden>
+      <input type="file" id="image-input" accept="image/*" hidden onchange="previewImage(event)">
 
-      <!-- Upload button (📷 triggers image-input) -->
-      <button onclick="document.getElementById('image-input').click()">📷</button>
-
-      <!-- Send button -->
-      <button onclick="sendMessage()">Send</button>
+      <button type="button" onclick="document.getElementById('image-input').click()">📷</button>
+      <button type="button" onclick="sendMessage()">Send</button>
     </div>
   </div>
+
+  <!-- Inline Preview Script -->
+  <script>
+    function previewImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("preview-img").src = e.target.result;
+          document.getElementById("image-preview").style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function removePreview() {
+      document.getElementById("preview-img").src = "";
+      document.getElementById("image-preview").style.display = "none";
+      document.getElementById("image-input").value = "";
+    }
+  </script>
 
   <script src="/static/script.js"></script>
 </body>

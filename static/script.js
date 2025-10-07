@@ -14,7 +14,7 @@ async function sendMessage() {
   // Clear text box immediately
   input.value = "";
 
-  // Show user message
+  // Show user message bubble
   const userMsg = document.createElement("div");
   userMsg.classList.add("message", "user");
 
@@ -55,7 +55,6 @@ async function sendMessage() {
     }
 
     chatBox.appendChild(botMsg);
-    imageInput.value = "";
     chatBox.scrollTop = chatBox.scrollHeight;
     return; // ⛔ stop here, don’t hit backend
   }
@@ -101,10 +100,33 @@ async function sendMessage() {
     chatBox.appendChild(errorMsg);
   }
 
-  // Reset image input
+  // ✅ Now clear preview only AFTER backend finishes
+  clearPreview();
   imageInput.value = "";
   chatBox.scrollTop = chatBox.scrollHeight;
 }
+
+// ✅ Clear the preview box
+function clearPreview() {
+  const previewImg = document.getElementById("preview-img");
+  const previewBox = document.getElementById("image-preview");
+  if (previewImg) previewImg.src = "";
+  if (previewBox) previewBox.style.display = "none";
+  document.getElementById("image-input").value = "";
+}
+
+// ✅ Show preview immediately when selecting image
+document.getElementById("image-input").addEventListener("change", function () {
+  const previewBox = document.getElementById("image-preview");
+  const previewImg = document.getElementById("preview-img");
+
+  if (this.files && this.files[0]) {
+    previewImg.src = URL.createObjectURL(this.files[0]);
+    previewBox.style.display = "block";
+  } else {
+    clearPreview();
+  }
+});
 
 // ✅ Handle Enter to send, Shift+Enter for newline
 document.getElementById("user-input").addEventListener("keydown", function (e) {
